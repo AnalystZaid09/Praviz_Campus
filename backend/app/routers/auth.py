@@ -18,6 +18,7 @@ from app.models.schemas import (
     ProfileUpdateRequest,
     RegisterRequest,
 )
+from app.services.email import send_welcome_email
 
 router = APIRouter(prefix="/api/auth", tags=["Auth"])
 
@@ -58,6 +59,7 @@ async def register(payload: RegisterRequest):
         "updated_at": ts,
     }
     await db.users.insert_one(user_doc)
+    send_welcome_email(user_doc["name"], email)
     token = create_access_token(subject=email, role="student", extra={"uid": user_doc["id"]})
     return {"ok": True, "access_token": token, "token_type": "bearer", "user": enrich_user_public(user_doc)}
 

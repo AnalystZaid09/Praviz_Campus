@@ -24,6 +24,7 @@ from app.models.schemas import (
 )
 from app.routers.coupons import calculate_cart_pricing
 from app.routers.referrals import ensure_user_referral_code, get_referrer_subscription_amount
+from app.services.email import send_order_receipt_email, send_referral_earned_email
 
 logger = logging.getLogger("praviz.orders")
 
@@ -234,7 +235,14 @@ async def _mark_order_paid_and_unlock(
                             "created_at": ts,
                         }
                     )
+                    send_referral_earned_email(
+                        referrer.get("name", "Member"),
+                        referrer.get("email", ""),
+                        refund_amount,
+                        used_slots + 1,
+                    )
 
+    send_order_receipt_email(order_doc)
     await db.audit_log.insert_one(
         {
             "action": "ORDER_PAID",

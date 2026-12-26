@@ -27,6 +27,11 @@ class Settings(BaseSettings):
     RAZORPAY_KEY_SECRET: str = ""
     RAZORPAY_WEBHOOK_SECRET: str = ""
 
+    # Optional Transactional Emails via Resend (https://resend.com)
+    RESEND_API_KEY: str = ""
+    EMAIL_FROM: str = "Praviz Campus <onboarding@resend.dev>"
+    FRONTEND_URL: str = "https://praviz-campus-web.onrender.com"
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
@@ -41,6 +46,10 @@ class Settings(BaseSettings):
     @property
     def razorpay_enabled(self) -> bool:
         return bool(self.RAZORPAY_KEY_ID.strip() and self.RAZORPAY_KEY_SECRET.strip())
+
+    @property
+    def email_enabled(self) -> bool:
+        return bool(self.RESEND_API_KEY.strip())
 
 
 @lru_cache

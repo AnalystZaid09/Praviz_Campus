@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Allow: /about
+Disallow: /admin-console
+Disallow: /admin-console/login
+Disallow: /campus/
+
+Sitemap: https://praviz-campus-web.onrender.com/sitemap.xml
