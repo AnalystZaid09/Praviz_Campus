@@ -1,0 +1,27 @@
+services:
+  mongodb:
+    image: mongo:7
+    container_name: praviz-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - praviz_mongo_data:/data/db
+
+  backend:
+    build:
+      context: ./backend
+    container_name: praviz-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      MONGODB_URI: mongodb://mongodb:27017
+      MONGODB_DB_NAME: praviz_campus
+      JWT_SECRET: change-this-secret-in-production
+      CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+    depends_on:
+      - mongodb
+
+volumes:
+  praviz_mongo_data:

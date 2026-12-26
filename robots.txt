@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /praviz_admin.html
+Disallow: /admin
+Sitemap: https://praviztechnologies.in/sitemap.xml
