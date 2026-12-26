@@ -17,6 +17,7 @@ import {
   ExternalLink,
   Gift,
   Video,
+  MessageSquareQuote,
 } from 'lucide-react';
 import { cmsAPI, couponsAPI, doubtsAPI, ordersAPI } from '../api/client';
 import { useAuth } from '../context/AuthContext';
@@ -29,6 +30,7 @@ import UsersRbacAdminTab from '../components/admin/UsersRbacAdminTab';
 import ReferralsAdminTab from '../components/admin/ReferralsAdminTab';
 import ClassesAdminTab from '../components/admin/ClassesAdminTab';
 import CoursesAdminTab from '../components/admin/CoursesAdminTab';
+import TestimonialsAdminTab from '../components/admin/TestimonialsAdminTab';
 
 const ALL_ADMIN_TABS = [
   { id: 'overview', label: 'Analytics', Icon: BarChart3, perm: 'analytics:view' },
@@ -38,6 +40,7 @@ const ALL_ADMIN_TABS = [
   { id: 'referrals', label: 'Referral Payouts', Icon: Gift, perm: 'orders:view' },
   { id: 'events', label: 'Events', Icon: Calendar, perm: 'events:manage' },
   { id: 'portfolio', label: 'Portfolio', Icon: Briefcase, perm: 'portfolio:manage' },
+  { id: 'testimonials', label: 'Testimonials', Icon: MessageSquareQuote, perm: 'cms:manage' },
   { id: 'media', label: 'Media Vault', Icon: UploadCloud, perm: 'media:manage' },
   { id: 'doubts', label: 'Doubts Moderation', Icon: MessageSquare, perm: 'doubts:moderate' },
   { id: 'orders', label: 'Orders', Icon: Receipt, perm: 'orders:view' },
@@ -332,6 +335,7 @@ export default function AdminPage() {
         {tab === 'referrals' && <ReferralsAdminTab />}
         {tab === 'events' && <EventsAdminTab />}
         {tab === 'portfolio' && <PortfolioAdminTab />}
+        {tab === 'testimonials' && <TestimonialsAdminTab />}
         {tab === 'media' && <MediaVaultAdminTab />}
         {tab === 'rbac' && <UsersRbacAdminTab />}
 
@@ -450,6 +454,15 @@ export default function AdminPage() {
                 value={branding.support_email || ''}
                 onChange={(e) => setBranding({ ...branding, support_email: e.target.value })}
                 className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-950 font-normal"
+              />
+            </label>
+            <label className="block space-y-1 font-bold">
+              WhatsApp Number (with country code, e.g. 9198XXXXXXXX)
+              <input
+                value={branding.whatsapp_number || ''}
+                onChange={(e) => setBranding({ ...branding, whatsapp_number: e.target.value })}
+                placeholder="9198XXXXXXXX"
+                className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-950 font-mono font-normal"
               />
             </label>
             <button type="submit" className="px-6 py-2.5 rounded-xl bg-amberpvz-500 text-navy-950 font-extrabold">

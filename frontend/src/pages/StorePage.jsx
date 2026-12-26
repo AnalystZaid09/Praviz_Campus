@@ -1,12 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Search, X, CheckCircle2, Tag } from 'lucide-react';
+import { Search, Tag } from 'lucide-react';
 import { couponsAPI, coursesAPI } from '../api/client';
-import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
 import CourseCard from '../components/CourseCard';
-import { formatINR } from '../utils/format';
+import CoursePreviewModal from '../components/CoursePreviewModal';
 
 const CATEGORIES = [
   { id: 'all', label: 'All Programs' },
@@ -17,8 +15,7 @@ const CATEGORIES = [
 ];
 
 export default function StorePage() {
-  const { hasCourseAccess } = useAuth();
-  const { addItem, applyCoupon, setDrawerOpen } = useCart();
+  const { applyCoupon } = useCart();
   const { showToast } = useToast();
   const [courses, setCourses] = useState([]);
   const [coupons, setCoupons] = useState([]);
@@ -118,76 +115,8 @@ export default function StorePage() {
         </div>
       )}
 
-      {/* Preview Modal */}
-      {preview && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div className="absolute inset-0 bg-navy-950/75 backdrop-blur-sm" onClick={() => setPreview(null)} />
-          <div className="relative w-full max-w-lg bg-white dark:bg-navy-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
-            <div className="bg-navy-900 text-white p-5 flex items-start justify-between gap-4">
-              <div>
-                <span className="text-[10px] font-extrabold uppercase tracking-widest text-cyanpvz-400">
-                  Free Lesson 01 Preview
-                </span>
-                <h3 className="font-extrabold text-base mt-1">{preview.title}</h3>
-              </div>
-              <button onClick={() => setPreview(null)} className="p-1 rounded-lg hover:bg-white/10">
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <div className="p-5 space-y-4">
-              <div className="p-3.5 rounded-xl bg-cyanpvz-500/10 border border-cyanpvz-500/30 text-xs">
-                <div className="font-extrabold text-navy-900 dark:text-cyanpvz-400">
-                  Lesson 01: {preview.lesson01 || 'Program Orientation & Setup'}
-                </div>
-                <p className="text-slate-600 dark:text-slate-300 mt-1">{preview.desc}</p>
-              </div>
-              <div>
-                <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-2">
-                  Included Syllabus
-                </h4>
-                <ul className="space-y-1.5 text-xs">
-                  {(preview.syllabus || []).map((s, idx) => (
-                    <li key={idx} className="flex items-start gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                      <span>{s}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-slate-700">
-                <div>
-                  <span className="text-2xl font-extrabold text-navy-900 dark:text-white">
-                    {formatINR(preview.price)}
-                  </span>
-                  <span className="text-xs line-through text-slate-400 ml-2">
-                    {formatINR(preview.mrp)}
-                  </span>
-                </div>
-                {hasCourseAccess(preview.id) ? (
-                  <Link
-                    to={`/campus/courses/${preview.id}`}
-                    onClick={() => setPreview(null)}
-                    className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs"
-                  >
-                    Open Course Player
-                  </Link>
-                ) : (
-                  <button
-                    onClick={() => {
-                      addItem(preview);
-                      setPreview(null);
-                      setDrawerOpen(true);
-                    }}
-                    className="px-5 py-2.5 rounded-xl bg-amberpvz-500 hover:bg-amberpvz-400 text-navy-950 font-extrabold text-xs"
-                  >
-                    Enroll Now
-                  </button>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Shared Preview Modal */}
+      <CoursePreviewModal course={preview} onClose={() => setPreview(null)} />
     </div>
   );
 }

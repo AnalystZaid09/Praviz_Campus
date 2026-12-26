@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Gift, Copy, Share2, Lock, CheckCircle2, Clock } from 'lucide-react';
+import { Gift, Copy, Share2, Lock, CheckCircle2, Clock, MessageCircle } from 'lucide-react';
 import { referralsAPI } from '../api/client';
 import { useToast } from '../context/ToastContext';
 import { formatDate, formatINR } from '../utils/format';
@@ -48,6 +48,9 @@ export default function ReferralTab() {
   }
 
   const shareUrl = `${window.location.origin}/?ref=${data.referral_code}`;
+  const whatsappInvite = `https://wa.me/?text=${encodeURIComponent(
+    `🎓 Join me on *Praviz Technologies Campus* (Live Zoom/Meet classes in Python, C, C++, Data Analytics, Data Science, ML/DL/NLP/CV & GenAI/Agentic AI)!\n\nUse my referral code *${data.referral_code}* for an instant *15% OFF* your enrollment:\n${shareUrl}`
+  )}`;
 
   const copyText = (val, label) => {
     navigator.clipboard?.writeText(val).catch(() => {});
@@ -85,6 +88,16 @@ export default function ReferralTab() {
             >
               <Share2 className="w-3.5 h-3.5" /> Copy Link
             </button>
+            {data.remaining_slots > 0 && (
+              <a
+                href={whatsappInvite}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs inline-flex items-center gap-1.5"
+              >
+                <MessageCircle className="w-3.5 h-3.5" /> Share on WhatsApp
+              </a>
+            )}
           </div>
         </div>
 

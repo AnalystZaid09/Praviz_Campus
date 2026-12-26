@@ -11,22 +11,29 @@ import {
   BookOpen,
   Lock,
   CheckCircle2,
+  Star,
 } from 'lucide-react';
 import { cmsAPI, coursesAPI } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import CourseCard from '../components/CourseCard';
+import CoursePreviewModal from '../components/CoursePreviewModal';
+import TrackQuizModal from '../components/TrackQuizModal';
 
 export default function HomePage() {
   const { user, openAuthModal } = useAuth();
   const [featured, setFeatured] = useState([]);
   const [branding, setBranding] = useState(null);
   const [events, setEvents] = useState([]);
+  const [testimonials, setTestimonials] = useState([]);
   const [heroImgFailed, setHeroImgFailed] = useState(false);
+  const [previewCourse, setPreviewCourse] = useState(null);
+  const [quizOpen, setQuizOpen] = useState(false);
 
   useEffect(() => {
-    coursesAPI.list().then((d) => setFeatured((d.courses || []).slice(0, 3))).catch(() => {});
+    coursesAPI.list().then((d) => setFeatured((d.courses || []).slice(0, 6))).catch(() => {});
     cmsAPI.branding().then((d) => setBranding(d.branding)).catch(() => {});
     cmsAPI.events().then((d) => setEvents(d.events || [])).catch(() => {});
+    cmsAPI.testimonials().then((d) => setTestimonials(d.testimonials || [])).catch(() => {});
   }, []);
 
   return (
@@ -82,12 +89,12 @@ export default function HomePage() {
                 </button>
               </>
             )}
-            <Link
-              to="/about"
-              className="px-6 py-3 rounded-xl border border-slate-300 dark:border-slate-700 text-navy-900 dark:text-slate-200 font-bold text-sm hover:border-cyanpvz-500 transition"
+            <button
+              onClick={() => setQuizOpen(true)}
+              className="px-6 py-3 rounded-xl border-2 border-cyanpvz-500/60 text-cyanpvz-600 dark:text-cyanpvz-400 font-extrabold text-sm hover:bg-cyanpvz-500/10 transition inline-flex items-center gap-1.5"
             >
-              About Company
-            </Link>
+              <Sparkles className="w-4 h-4" /> Find My Track (60s Quiz)
+            </button>
           </div>
         </div>
 
@@ -182,7 +189,7 @@ export default function HomePage() {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {featured.map((course) => (
-            <CourseCard key={course.id} course={course} />
+            <CourseCard key={course.id} course={course} onPreview={setPreviewCourse} />
           ))}
         </div>
       </section>
@@ -229,6 +236,51 @@ export default function HomePage() {
           </div>
         </section>
       )}
+
+      {/* Student Testimonials & Outcomes Wall */}
+      {testimonials.length > 0 && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 space-y-5">
+          <div className="text-center space-y-1">
+            <span className="text-[11px] font-extrabold uppercase tracking-widest text-cyanpvz-600 dark:text-cyanpvz-400">
+              Student Stories
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-navy-900 dark:text-white">
+              What Learners Build &amp; Achieve
+            </h2>
+          </div>
+          <div className="grid md:grid-cols-3 gap-5">
+            {testimonials.map((t) => (
+              <div key={t.id} className="card-glass p-6 space-y-3 text-xs flex flex-col justify-between">
+                <div className="space-y-2.5">
+                  <div className="flex items-center gap-0.5 text-amberpvz-500">
+                    {Array.from({ length: t.rating || 5 }).map((_, i) => (
+                      <Star key={i} className="w-3.5 h-3.5 fill-current" />
+                    ))}
+                  </div>
+                  <p className="italic text-slate-600 dark:text-slate-300 leading-relaxed">
+                    “{t.quote}”
+                  </p>
+                </div>
+                <div className="pt-3 border-t border-slate-100 dark:border-slate-800">
+                  <div className="font-extrabold text-navy-900 dark:text-white">{t.name}</div>
+                  <div className="text-[11px] text-slate-500">
+                    {t.college} · {t.track}
+                  </div>
+                  {t.role_or_outcome && (
+                    <div className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">
+                      {t.role_or_outcome}
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Interactive Career Quiz Modal & Public Syllabus Preview Drawer */}
+      <TrackQuizModal open={quizOpen} onClose={() => setQuizOpen(false)} />
+      <CoursePreviewModal course={previewCourse} onClose={() => setPreviewCourse(null)} />
     </div>
   );
 }

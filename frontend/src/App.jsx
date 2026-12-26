@@ -7,6 +7,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import CartDrawer from './components/CartDrawer';
 import AuthModal from './components/AuthModal';
+import WhatsAppButton from './components/WhatsAppButton';
 import ProtectedRoute from './components/ProtectedRoute';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
@@ -28,6 +29,7 @@ function SiteLayout() {
         <Outlet />
       </main>
       <Footer />
+      <WhatsAppButton />
       <CartDrawer />
       <AuthModal />
     </div>
