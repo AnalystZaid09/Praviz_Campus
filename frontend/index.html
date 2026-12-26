@@ -9,6 +9,8 @@
       name="description"
       content="Live online Zoom & Google Meet batches in Python, C, C++ & DSA, Data Analytics, Data Science, ML/DL/NLP/CV, Generative AI & Agentic AI. Founded by Pranjal Joshi & Syed Zaid Ali."
     />
+    <meta name="author" content="Pranjal Joshi & Syed Zaid Ali — Praviz Technologies" />
+    <meta name="robots" content="index, follow" />
     <link rel="icon" type="image/png" href="/assets/praviz_logo.png" />
     <link rel="apple-touch-icon" href="/assets/praviz_logo.png" />
     <link rel="canonical" href="https://praviz-campus-web.onrender.com/" />
@@ -48,6 +50,88 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+
+    <!-- JSON-LD Structured Data (EducationalOrganization + Live Courses) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "EducationalOrganization",
+            "name": "Praviz Technologies Campus",
+            "url": "https://praviz-campus-web.onrender.com/",
+            "logo": "https://praviz-campus-web.onrender.com/assets/praviz_logo.png",
+            "image": "https://praviz-campus-web.onrender.com/assets/hero_optimized.jpg",
+            "description": "Online live Zoom & Google Meet campus teaching Python, C, C++ & DSA, Data Analytics, Data Science, ML/DL/NLP/CV, Generative AI & Agentic AI.",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Bhopal",
+              "addressRegion": "Madhya Pradesh",
+              "addressCountry": "IN"
+            },
+            "founders": [
+              { "@type": "Person", "name": "Pranjal Joshi" },
+              { "@type": "Person", "name": "Syed Zaid Ali" }
+            ]
+          },
+          {
+            "@type": "ItemList",
+            "name": "Praviz Campus Live Online Tracks",
+            "itemListElement": [
+              {
+                "@type": "Course",
+                "position": 1,
+                "name": "Python Programming Mastery (Zero to Production)",
+                "description": "Master Python from fundamentals to OOP, file handling, REST APIs, and automation projects.",
+                "provider": { "@type": "Organization", "name": "Praviz Technologies Campus" }
+              },
+              {
+                "@type": "Course",
+                "position": 2,
+                "name": "C Language Programming & Systems Foundations",
+                "description": "Programming logic, arrays, pointers, dynamic memory, structures, and file I/O in C.",
+                "provider": { "@type": "Organization", "name": "Praviz Technologies Campus" }
+              },
+              {
+                "@type": "Course",
+                "position": 3,
+                "name": "C++ Programming, STL & DSA Placement Track",
+                "description": "Modern C++, OOP, STL containers, trees, graphs, and dynamic programming for campus OAs.",
+                "provider": { "@type": "Organization", "name": "Praviz Technologies Campus" }
+              },
+              {
+                "@type": "Course",
+                "position": 4,
+                "name": "Data Analytics Mastery (Excel + SQL + Power BI + Python)",
+                "description": "Job-ready analytics track with Advanced Excel, SQL window functions, Power BI DAX, and Pandas.",
+                "provider": { "@type": "Organization", "name": "Praviz Technologies Campus" }
+              },
+              {
+                "@type": "Course",
+                "position": 5,
+                "name": "Data Science Complete Track",
+                "description": "Statistics, probability, EDA, feature engineering, ML modeling, and FastAPI deployment.",
+                "provider": { "@type": "Organization", "name": "Praviz Technologies Campus" }
+              },
+              {
+                "@type": "Course",
+                "position": 6,
+                "name": "Deep Dive: ML, Deep Learning, NLP & Computer Vision",
+                "description": "Classical ML internals, PyTorch neural networks, Transformer NLP, and YOLO Computer Vision.",
+                "provider": { "@type": "Organization", "name": "Praviz Technologies Campus" }
+              },
+              {
+                "@type": "Course",
+                "position": 7,
+                "name": "Generative AI & Agentic AI Engineering Bootcamp",
+                "description": "LLM APIs, prompt engineering, Hybrid RAG, vector databases, AI agents, and multi-agent deployment.",
+                "provider": { "@type": "Organization", "name": "Praviz Technologies Campus" }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body class="bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 antialiased">
     <div id="root"></div>

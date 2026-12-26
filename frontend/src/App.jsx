@@ -8,6 +8,7 @@ import Footer from './components/Footer';
 import CartDrawer from './components/CartDrawer';
 import AuthModal from './components/AuthModal';
 import WhatsAppButton from './components/WhatsAppButton';
+import RouteSeo from './components/RouteSeo';
 import ProtectedRoute from './components/ProtectedRoute';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
@@ -39,6 +40,7 @@ function SiteLayout() {
 export default function App() {
   return (
     <BrowserRouter>
+      <RouteSeo />
       <ToastProvider>
         <AuthProvider>
           <CartProvider>
