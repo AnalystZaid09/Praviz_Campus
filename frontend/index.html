@@ -51,7 +51,7 @@
       rel="stylesheet"
     />
 
-    <!-- JSON-LD Structured Data (EducationalOrganization + Live Courses) -->
+    <!-- JSON-LD Structured Data (Google Rich Results: Organization + Course List + FAQPage) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -69,63 +69,198 @@
               "addressRegion": "Madhya Pradesh",
               "addressCountry": "IN"
             },
-            "founders": [
+            "founder": [
               { "@type": "Person", "name": "Pranjal Joshi" },
               { "@type": "Person", "name": "Syed Zaid Ali" }
             ]
           },
           {
-            "@type": "ItemList",
-            "name": "Praviz Campus Live Online Tracks",
-            "itemListElement": [
+            "@type": "Course",
+            "name": "Python Programming Mastery (Zero to Production)",
+            "description": "Master Python from fundamentals to OOP, file handling, REST APIs, and automation projects in live Zoom/Meet batches.",
+            "url": "https://praviz-campus-web.onrender.com/#python-programming",
+            "provider": {
+              "@type": "Organization",
+              "name": "Praviz Technologies Campus",
+              "sameAs": "https://praviz-campus-web.onrender.com/"
+            },
+            "offers": {
+              "@type": "Offer",
+              "category": "Paid",
+              "price": "1299",
+              "priceCurrency": "INR",
+              "url": "https://praviz-campus-web.onrender.com/"
+            },
+            "hasCourseInstance": {
+              "@type": "CourseInstance",
+              "courseMode": "online",
+              "courseWorkload": "PT40H"
+            }
+          },
+          {
+            "@type": "Course",
+            "name": "C Language Programming & Systems Foundations",
+            "description": "Programming logic, arrays, pointers, dynamic memory, structures, and file I/O in C.",
+            "url": "https://praviz-campus-web.onrender.com/#c-programming",
+            "provider": {
+              "@type": "Organization",
+              "name": "Praviz Technologies Campus",
+              "sameAs": "https://praviz-campus-web.onrender.com/"
+            },
+            "offers": {
+              "@type": "Offer",
+              "category": "Paid",
+              "price": "999",
+              "priceCurrency": "INR",
+              "url": "https://praviz-campus-web.onrender.com/"
+            },
+            "hasCourseInstance": {
+              "@type": "CourseInstance",
+              "courseMode": "online",
+              "courseWorkload": "PT30H"
+            }
+          },
+          {
+            "@type": "Course",
+            "name": "C++ Programming, STL & DSA Placement Track",
+            "description": "Modern C++, OOP, STL containers, trees, graphs, and dynamic programming for campus OAs.",
+            "url": "https://praviz-campus-web.onrender.com/#cpp-dsa",
+            "provider": {
+              "@type": "Organization",
+              "name": "Praviz Technologies Campus",
+              "sameAs": "https://praviz-campus-web.onrender.com/"
+            },
+            "offers": {
+              "@type": "Offer",
+              "category": "Paid",
+              "price": "1499",
+              "priceCurrency": "INR",
+              "url": "https://praviz-campus-web.onrender.com/"
+            },
+            "hasCourseInstance": {
+              "@type": "CourseInstance",
+              "courseMode": "online",
+              "courseWorkload": "PT50H"
+            }
+          },
+          {
+            "@type": "Course",
+            "name": "Data Analytics Mastery (Excel + SQL + Power BI + Python)",
+            "description": "Job-ready analytics track with Advanced Excel, SQL window functions, Power BI DAX, and Pandas.",
+            "url": "https://praviz-campus-web.onrender.com/#data-analytics-mastery",
+            "provider": {
+              "@type": "Organization",
+              "name": "Praviz Technologies Campus",
+              "sameAs": "https://praviz-campus-web.onrender.com/"
+            },
+            "offers": {
+              "@type": "Offer",
+              "category": "Paid",
+              "price": "1499",
+              "priceCurrency": "INR",
+              "url": "https://praviz-campus-web.onrender.com/"
+            },
+            "hasCourseInstance": {
+              "@type": "CourseInstance",
+              "courseMode": "online",
+              "courseWorkload": "PT60H"
+            }
+          },
+          {
+            "@type": "Course",
+            "name": "Data Science Complete Track",
+            "description": "Statistics, probability, EDA, feature engineering, ML modeling, and FastAPI deployment.",
+            "url": "https://praviz-campus-web.onrender.com/#data-science-complete",
+            "provider": {
+              "@type": "Organization",
+              "name": "Praviz Technologies Campus",
+              "sameAs": "https://praviz-campus-web.onrender.com/"
+            },
+            "offers": {
+              "@type": "Offer",
+              "category": "Paid",
+              "price": "2499",
+              "priceCurrency": "INR",
+              "url": "https://praviz-campus-web.onrender.com/"
+            },
+            "hasCourseInstance": {
+              "@type": "CourseInstance",
+              "courseMode": "online",
+              "courseWorkload": "PT70H"
+            }
+          },
+          {
+            "@type": "Course",
+            "name": "Deep Dive: ML, Deep Learning, NLP & Computer Vision",
+            "description": "Classical ML internals, PyTorch neural networks, Transformer NLP, and YOLO Computer Vision.",
+            "url": "https://praviz-campus-web.onrender.com/#ml-dl-nlp-cv-deep-dive",
+            "provider": {
+              "@type": "Organization",
+              "name": "Praviz Technologies Campus",
+              "sameAs": "https://praviz-campus-web.onrender.com/"
+            },
+            "offers": {
+              "@type": "Offer",
+              "category": "Paid",
+              "price": "3499",
+              "priceCurrency": "INR",
+              "url": "https://praviz-campus-web.onrender.com/"
+            },
+            "hasCourseInstance": {
+              "@type": "CourseInstance",
+              "courseMode": "online",
+              "courseWorkload": "PT80H"
+            }
+          },
+          {
+            "@type": "Course",
+            "name": "Generative AI & Agentic AI Engineering Bootcamp",
+            "description": "LLM APIs, prompt engineering, Hybrid RAG, vector databases, AI agents, and multi-agent deployment.",
+            "url": "https://praviz-campus-web.onrender.com/#genai-agentic-ai",
+            "provider": {
+              "@type": "Organization",
+              "name": "Praviz Technologies Campus",
+              "sameAs": "https://praviz-campus-web.onrender.com/"
+            },
+            "offers": {
+              "@type": "Offer",
+              "category": "Paid",
+              "price": "3499",
+              "priceCurrency": "INR",
+              "url": "https://praviz-campus-web.onrender.com/"
+            },
+            "hasCourseInstance": {
+              "@type": "CourseInstance",
+              "courseMode": "online",
+              "courseWorkload": "PT60H"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
               {
-                "@type": "Course",
-                "position": 1,
-                "name": "Python Programming Mastery (Zero to Production)",
-                "description": "Master Python from fundamentals to OOP, file handling, REST APIs, and automation projects.",
-                "provider": { "@type": "Organization", "name": "Praviz Technologies Campus" }
+                "@type": "Question",
+                "name": "How are classes conducted at Praviz Technologies Campus?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "All classes are 100% live online via Zoom Meeting or Google Meet. Schedules, join links, recordings, and notes PDFs are delivered inside the student campus portal."
+                }
               },
               {
-                "@type": "Course",
-                "position": 2,
-                "name": "C Language Programming & Systems Foundations",
-                "description": "Programming logic, arrays, pointers, dynamic memory, structures, and file I/O in C.",
-                "provider": { "@type": "Organization", "name": "Praviz Technologies Campus" }
+                "@type": "Question",
+                "name": "What do I get for free after registering?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Every registered student unlocks free SQL/Python/Power BI/Excel cheat sheets, interview MCQs, roadmaps, ATS Resume Checker, SQL Arena, Scam Shield, STAR Lab, LinkedIn SEO, Job Tracker, and open live sessions."
+                }
               },
               {
-                "@type": "Course",
-                "position": 3,
-                "name": "C++ Programming, STL & DSA Placement Track",
-                "description": "Modern C++, OOP, STL containers, trees, graphs, and dynamic programming for campus OAs.",
-                "provider": { "@type": "Organization", "name": "Praviz Technologies Campus" }
-              },
-              {
-                "@type": "Course",
-                "position": 4,
-                "name": "Data Analytics Mastery (Excel + SQL + Power BI + Python)",
-                "description": "Job-ready analytics track with Advanced Excel, SQL window functions, Power BI DAX, and Pandas.",
-                "provider": { "@type": "Organization", "name": "Praviz Technologies Campus" }
-              },
-              {
-                "@type": "Course",
-                "position": 5,
-                "name": "Data Science Complete Track",
-                "description": "Statistics, probability, EDA, feature engineering, ML modeling, and FastAPI deployment.",
-                "provider": { "@type": "Organization", "name": "Praviz Technologies Campus" }
-              },
-              {
-                "@type": "Course",
-                "position": 6,
-                "name": "Deep Dive: ML, Deep Learning, NLP & Computer Vision",
-                "description": "Classical ML internals, PyTorch neural networks, Transformer NLP, and YOLO Computer Vision.",
-                "provider": { "@type": "Organization", "name": "Praviz Technologies Campus" }
-              },
-              {
-                "@type": "Course",
-                "position": 7,
-                "name": "Generative AI & Agentic AI Engineering Bootcamp",
-                "description": "LLM APIs, prompt engineering, Hybrid RAG, vector databases, AI agents, and multi-agent deployment.",
-                "provider": { "@type": "Organization", "name": "Praviz Technologies Campus" }
+                "@type": "Question",
+                "name": "How does the 3-user 15% referral refund work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Students who purchase any subscription bundle get a personal PVZ-REF code valid for up to 3 friends. Each friend receives 15% OFF and the referrer earns 15% cashback refund per completed referral (up to 45% back)."
+                }
               }
             ]
           }
