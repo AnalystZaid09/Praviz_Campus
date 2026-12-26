@@ -10,14 +10,24 @@ import {
   CheckCircle2,
   Sparkles,
   Video,
+  Trophy,
 } from 'lucide-react';
-import { classesAPI, coursesAPI } from '../api/client';
+import { challengesAPI, classesAPI, coursesAPI } from '../api/client';
 import { useAuth } from '../context/AuthContext';
+import { useToast } from '../context/ToastContext';
+import { extractErrorMessage } from '../utils/format';
 
 export default function CampusHomePage() {
-  const { user, hasCourseAccess } = useAuth();
+  const { user, refreshUser, hasCourseAccess } = useAuth();
+  const { showToast } = useToast();
   const [courses, setCourses] = useState([]);
   const [nextClass, setNextClass] = useState(null);
+  const [challenges, setChallenges] = useState([]);
+  const [solutions, setSolutions] = useState({});
+
+  const loadChallenges = () => {
+    challengesAPI.list().then((d) => setChallenges(d.challenges || [])).catch(() => {});
+  };
 
   useEffect(() => {
     coursesAPI.list().then((d) => setCourses(d.courses || [])).catch(() => {});
@@ -30,7 +40,27 @@ export default function CampusHomePage() {
         setNextClass(upcoming || null);
       })
       .catch(() => {});
+    loadChallenges();
   }, []);
+
+  const submitChallenge = async (ch) => {
+    const sol = (solutions[ch.id] || '').trim();
+    if (sol.length < 10) {
+      showToast('Write at least 10 characters for your solution.', 'error');
+      return;
+    }
+    try {
+      const res = await challengesAPI.submit(ch.id, sol);
+      showToast(res.message, res.passed ? 'success' : 'info');
+      if (res.passed) {
+        setSolutions((p) => ({ ...p, [ch.id]: '' }));
+        loadChallenges();
+        refreshUser();
+      }
+    } catch (err) {
+      showToast(extractErrorMessage(err), 'error');
+    }
+  };
 
   const unlocked = courses.filter((c) => hasCourseAccess(c.id));
   const locked = courses.filter((c) => !hasCourseAccess(c.id));
@@ -187,6 +217,52 @@ export default function CampusHomePage() {
           </div>
         )}
       </section>
+
+      {/* Weekly Live Coding & AI Mini-Challenges */}
+      {challenges.length > 0 && (
+        <section className="space-y-4">
+          <h2 className="text-xl font-extrabold text-navy-900 dark:text-white flex items-center gap-2">
+            <Trophy className="w-5 h-5 text-amberpvz-500" /> Weekly Coding &amp; AI Mini-Challenges
+          </h2>
+          <div className="grid md:grid-cols-2 gap-5">
+            {challenges.map((ch) => (
+              <div key={ch.id} className="card-glass p-5 space-y-3 text-xs">
+                <div className="flex items-center justify-between gap-2 text-[10px] font-extrabold uppercase">
+                  <span className="px-2 py-0.5 rounded-full bg-cyanpvz-500/15 text-cyanpvz-600 dark:text-cyanpvz-400">
+                    {ch.track} · {ch.difficulty}
+                  </span>
+                  <span className="text-amberpvz-600 dark:text-amberpvz-400">
+                    +{ch.xp_reward} XP · {ch.submissions_count || 0} solved
+                  </span>
+                </div>
+                <h3 className="font-extrabold text-sm text-navy-900 dark:text-white">{ch.title}</h3>
+                <p className="text-slate-600 dark:text-slate-300 leading-relaxed">{ch.prompt}</p>
+                {ch.solved ? (
+                  <div className="p-2.5 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-extrabold inline-flex items-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4" /> Completed (+{ch.xp_reward} XP earned)
+                  </div>
+                ) : (
+                  <div className="space-y-2">
+                    <textarea
+                      rows={3}
+                      value={solutions[ch.id] || ''}
+                      onChange={(e) => setSolutions({ ...solutions, [ch.id]: e.target.value })}
+                      placeholder="Write your code snippet or system prompt here..."
+                      className="w-full p-2.5 rounded-xl bg-navy-950 text-cyanpvz-400 font-mono text-[11px] border border-slate-700 focus:outline-none focus:ring-2 focus:ring-cyanpvz-500"
+                    />
+                    <button
+                      onClick={() => submitChallenge(ch)}
+                      className="px-4 py-2 rounded-xl bg-amberpvz-500 hover:bg-amberpvz-400 text-navy-950 font-extrabold"
+                    >
+                      Submit Solution (+{ch.xp_reward} XP)
+                    </button>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Locked Courses Teaser */}
       {locked.length > 0 && (

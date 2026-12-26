@@ -11,6 +11,7 @@ from app.routers import (
     auth,
     career_tools,
     certificates,
+    challenges,
     classes,
     cms,
     coupons,
@@ -74,6 +75,7 @@ app.include_router(media.router)
 app.include_router(users.router)
 app.include_router(referrals.router)
 app.include_router(classes.router)
+app.include_router(challenges.router)
 
 
 @app.get("/", tags=["Health"])

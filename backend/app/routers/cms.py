@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 
 from app.core.database import get_database
 from app.core.security import now_iso, require_permission
-from app.models.schemas import CmsUpdateRequest, EventCreate, PortfolioCreate
+from app.models.schemas import CmsUpdateRequest, EventCreate, PortfolioCreate, TestimonialCreate
 
 router = APIRouter(prefix="/api/cms", tags=["CMS & Admin"])
 
@@ -126,3 +126,33 @@ async def get_audit_log(_admin: dict = Depends(require_permission("audit:view"))
     db = get_database()
     logs = await db.audit_log.find({}, {"_id": 0}).sort("created_at", -1).limit(50).to_list(length=50)
     return {"ok": True, "logs": logs}
+
+
+@router.get("/testimonials")
+async def list_testimonials():
+    db = get_database()
+    items = await db.testimonials.find({}, {"_id": 0}).sort("updated_at", -1).to_list(length=50)
+    return {"ok": True, "testimonials": items}
+
+
+@router.post("/testimonials", status_code=status.HTTP_201_CREATED)
+async def upsert_testimonial(
+    payload: TestimonialCreate,
+    _admin: dict = Depends(require_permission("cms:manage")),
+):
+    db = get_database()
+    doc = {**payload.model_dump(), "updated_at": now_iso()}
+    await db.testimonials.update_one({"id": payload.id}, {"$set": doc}, upsert=True)
+    return {"ok": True, "testimonial": doc}
+
+
+@router.delete("/testimonials/{item_id}")
+async def delete_testimonial(
+    item_id: str,
+    _admin: dict = Depends(require_permission("cms:manage")),
+):
+    db = get_database()
+    res = await db.testimonials.delete_one({"id": item_id})
+    if res.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Testimonial not found.")
+    return {"ok": True, "deleted": item_id}

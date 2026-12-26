@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Video, Trash2, Edit3, ExternalLink, Copy } from 'lucide-react';
+import { Video, Trash2, Edit3, ExternalLink, Copy, Mail } from 'lucide-react';
 import { classesAPI, coursesAPI } from '../../api/client';
 import { useToast } from '../../context/ToastContext';
 import { extractErrorMessage } from '../../utils/format';
@@ -15,6 +15,8 @@ const EMPTY_CLASS = {
   duration_minutes: 60,
   status: 'scheduled',
   notes: '',
+  recording_url: '',
+  notes_url: '',
 };
 
 export default function ClassesAdminTab() {
@@ -77,6 +79,8 @@ export default function ClassesAdminTab() {
       duration_minutes: cls.duration_minutes || 60,
       status: cls.status || 'scheduled',
       notes: cls.notes || '',
+      recording_url: cls.recording_url || '',
+      notes_url: cls.notes_url || '',
     });
     setEditingId(cls.id);
   };
@@ -218,6 +222,19 @@ export default function ClassesAdminTab() {
           className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-950"
         />
 
+        <input
+          placeholder="Recording URL (https://... unlisted YouTube/Drive)"
+          value={form.recording_url}
+          onChange={(e) => setForm({ ...form, recording_url: e.target.value })}
+          className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-950 font-mono text-[11px]"
+        />
+        <input
+          placeholder="Class Notes PDF URL (https://... or /api/media/...)"
+          value={form.notes_url}
+          onChange={(e) => setForm({ ...form, notes_url: e.target.value })}
+          className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-950 font-mono text-[11px]"
+        />
+
         <button type="submit" className="w-full py-2.5 rounded-xl bg-amberpvz-500 text-navy-950 font-extrabold">
           {editingId ? 'Update Online Class' : 'Publish Class Link'}
         </button>
@@ -313,6 +330,21 @@ export default function ClassesAdminTab() {
                     className="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold text-[10px]"
                   >
                     Mark Completed
+                  </button>
+                )}
+                {cls.status !== 'cancelled' && (
+                  <button
+                    onClick={async () => {
+                      try {
+                        const r = await classesAPI.notify(cls.id);
+                        showToast(r.message, r.ok ? 'success' : 'info');
+                      } catch (err) {
+                        showToast(extractErrorMessage(err), 'error');
+                      }
+                    }}
+                    className="px-2.5 py-1 rounded-lg bg-cyanpvz-500/15 text-cyanpvz-600 dark:text-cyanpvz-400 font-bold text-[10px] inline-flex items-center gap-1"
+                  >
+                    <Mail className="w-3 h-3" /> Email Reminder
                   </button>
                 )}
                 {cls.status !== 'cancelled' && (

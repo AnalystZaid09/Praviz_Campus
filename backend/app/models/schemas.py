@@ -260,6 +260,8 @@ class LiveClassCreate(BaseModel):
     duration_minutes: int = Field(default=60, ge=15, le=360)
     status: ClassStatus = "scheduled"
     notes: str = Field(default="", max_length=1000)
+    recording_url: str = Field(default="", max_length=500)
+    notes_url: str = Field(default="", max_length=500)
 
 
 class LiveClassUpdate(BaseModel):
@@ -273,3 +275,31 @@ class LiveClassUpdate(BaseModel):
     duration_minutes: Optional[int] = Field(default=None, ge=15, le=360)
     status: Optional[ClassStatus] = None
     notes: Optional[str] = Field(default=None, max_length=1000)
+    recording_url: Optional[str] = Field(default=None, max_length=500)
+    notes_url: Optional[str] = Field(default=None, max_length=500)
+
+
+# -------------------- Tier 2: Weekly Challenges & Testimonials --------------------
+class ChallengeCreate(BaseModel):
+    id: str = Field(..., min_length=2, max_length=64, pattern=r"^[a-z0-9-]+$")
+    title: str = Field(..., min_length=3, max_length=160)
+    track: str = Field(default="Python", max_length=60)
+    difficulty: Literal["Easy", "Medium", "Hard"] = "Medium"
+    prompt: str = Field(..., min_length=15, max_length=2000)
+    required_keywords: List[str] = Field(default_factory=list)
+    xp_reward: int = Field(default=50, ge=10, le=300)
+    active: bool = True
+
+
+class ChallengeSubmitRequest(BaseModel):
+    solution: str = Field(..., min_length=10, max_length=5000)
+
+
+class TestimonialCreate(BaseModel):
+    id: str = Field(..., min_length=2, max_length=64, pattern=r"^[a-z0-9-]+$")
+    name: str = Field(..., min_length=2, max_length=80)
+    college: str = Field(default="", max_length=100)
+    track: str = Field(default="Data Science", max_length=80)
+    role_or_outcome: str = Field(default="", max_length=120)
+    quote: str = Field(..., min_length=15, max_length=600)
+    rating: int = Field(default=5, ge=1, le=5)

@@ -803,9 +803,77 @@ async def seed_database(db: AsyncIOMotorDatabase) -> None:
                     "duration_minutes": 90,
                     "status": "scheduled",
                     "notes": "Exclusive for Python & GenAI Bootcamp / Mega-Bundle students.",
+                    "recording_url": "",
+                    "notes_url": "",
                     "join_count": 0,
                     "joined_user_ids": [],
                     "created_by": admin_email,
+                    "updated_at": ts,
+                },
+            ]
+        )
+
+    # 5c. Seed Weekly Mini-Challenges (Tier 2)
+    if await db.challenges.count_documents({}) == 0:
+        await db.challenges.insert_many(
+            [
+                {
+                    "id": "wk-py-dedup",
+                    "title": "Deduplicate & Rank Top 3 Students (Python)",
+                    "track": "Python",
+                    "difficulty": "Easy",
+                    "prompt": "Write a Python snippet using a dictionary/set or sorted() to remove duplicate student entries and print the top 3 by score.",
+                    "required_keywords": ["def", "sorted", "return"],
+                    "xp_reward": 50,
+                    "active": True,
+                    "updated_at": ts,
+                },
+                {
+                    "id": "wk-genai-rag",
+                    "title": "Design a Hallucination-Safe RAG Prompt",
+                    "track": "GenAI & Agentic AI",
+                    "difficulty": "Medium",
+                    "prompt": "Write a system prompt that forces an LLM to answer strictly from retrieved context, cite sources, and say 'I don't know' when context is missing.",
+                    "required_keywords": ["context", "cite", "source"],
+                    "xp_reward": 60,
+                    "active": True,
+                    "updated_at": ts,
+                },
+            ]
+        )
+
+    # 5d. Seed Starter Student Testimonials (Tier 2 — editable/deletable in Admin CMS)
+    if await db.testimonials.count_documents({}) == 0:
+        await db.testimonials.insert_many(
+            [
+                {
+                    "id": "tst-ananya",
+                    "name": "Ananya Tiwari",
+                    "college": "RGPV Bhopal",
+                    "track": "Data Analytics Mastery",
+                    "role_or_outcome": "Placed as Data Analyst Trainee",
+                    "quote": "The live SQL window function sessions and Power BI capstone helped me answer every interview question confidently.",
+                    "rating": 5,
+                    "updated_at": ts,
+                },
+                {
+                    "id": "tst-rohan",
+                    "name": "Rohan Verma",
+                    "college": "LNCT Bhopal",
+                    "track": "C++ & DSA Track",
+                    "role_or_outcome": "Cleared 3 Campus OA Rounds",
+                    "quote": "Instead of random videos, the live Zoom pattern drills made Sliding Window, Trees, and DP finally click.",
+                    "rating": 5,
+                    "updated_at": ts,
+                },
+                {
+                    "id": "tst-kavya",
+                    "name": "Kavya Singh",
+                    "college": "SGSITS Indore",
+                    "track": "GenAI & Agentic AI",
+                    "role_or_outcome": "Built Live Hybrid RAG Project",
+                    "quote": "Deploying a working RAG + tool-calling AI agent gave my resume something real interviewers actually wanted to demo.",
+                    "rating": 5,
                     "updated_at": ts,
                 },
             ]

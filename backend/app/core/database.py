@@ -84,6 +84,13 @@ async def ensure_indexes(db: AsyncIOMotorDatabase) -> None:
     await db.live_classes.create_index([("scheduled_at", ASCENDING)])
     await db.live_classes.create_index([("course_id", ASCENDING)])
 
+    # Tier 2: Weekly Challenges & Testimonials
+    await db.challenges.create_index([("id", ASCENDING)], unique=True)
+    await db.challenge_submissions.create_index(
+        [("challenge_id", ASCENDING), ("user_id", ASCENDING)], unique=True
+    )
+    await db.testimonials.create_index([("id", ASCENDING)], unique=True)
+
     # Career Tools collections
     await db.job_applications.create_index([("user_id", ASCENDING), ("updated_at", DESCENDING)])
     await db.job_applications.create_index([("id", ASCENDING)], unique=True)

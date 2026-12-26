@@ -101,6 +101,9 @@ export const cmsAPI = {
   removePortfolio: (id) => api.delete(`/api/cms/portfolio/${id}`).then((r) => r.data),
   analytics: () => api.get('/api/cms/analytics/summary').then((r) => r.data),
   auditLog: () => api.get('/api/cms/audit-log').then((r) => r.data),
+  testimonials: () => api.get('/api/cms/testimonials').then((r) => r.data),
+  upsertTestimonial: (payload) => api.post('/api/cms/testimonials', payload).then((r) => r.data),
+  removeTestimonial: (id) => api.delete(`/api/cms/testimonials/${id}`).then((r) => r.data),
 };
 
 export const resourcesAPI = {
@@ -159,9 +162,18 @@ export const referralsAPI = {
 
 export const classesAPI = {
   list: () => api.get('/api/classes').then((r) => r.data),
+  attendance: () => api.get('/api/classes/attendance').then((r) => r.data),
   join: (id) => api.get(`/api/classes/${id}/join`).then((r) => r.data),
   adminList: () => api.get('/api/classes/admin').then((r) => r.data),
   create: (payload) => api.post('/api/classes', payload).then((r) => r.data),
   update: (id, payload) => api.put(`/api/classes/${id}`, payload).then((r) => r.data),
+  notify: (id) => api.post(`/api/classes/${id}/notify`).then((r) => r.data),
   remove: (id) => api.delete(`/api/classes/${id}`).then((r) => r.data),
+};
+
+export const challengesAPI = {
+  list: () => api.get('/api/challenges').then((r) => r.data),
+  submit: (id, solution) => api.post(`/api/challenges/${id}/submit`, { solution }).then((r) => r.data),
+  upsert: (payload) => api.post('/api/challenges', payload).then((r) => r.data),
+  remove: (id) => api.delete(`/api/challenges/${id}`).then((r) => r.data),
 };
