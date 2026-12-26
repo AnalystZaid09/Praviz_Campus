@@ -49,6 +49,7 @@ class CourseCreate(BaseModel):
     desc: str = Field(default="", max_length=1000)
     lesson01: str = Field(default="", max_length=200)
     syllabus: List[str] = Field(default_factory=list)
+    modules: List[Dict[str, Any]] = Field(default_factory=list)
     active: bool = True
 
 
@@ -63,6 +64,7 @@ class CourseUpdate(BaseModel):
     desc: Optional[str] = Field(default=None, max_length=1000)
     lesson01: Optional[str] = Field(default=None, max_length=200)
     syllabus: Optional[List[str]] = None
+    modules: Optional[List[Dict[str, Any]]] = None
     active: Optional[bool] = None
 
 

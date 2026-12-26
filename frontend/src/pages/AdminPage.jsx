@@ -18,7 +18,7 @@ import {
   Gift,
   Video,
 } from 'lucide-react';
-import { cmsAPI, couponsAPI, coursesAPI, doubtsAPI, ordersAPI } from '../api/client';
+import { cmsAPI, couponsAPI, doubtsAPI, ordersAPI } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { extractErrorMessage, formatDate, formatINR } from '../utils/format';
@@ -28,6 +28,7 @@ import MediaVaultAdminTab from '../components/admin/MediaVaultAdminTab';
 import UsersRbacAdminTab from '../components/admin/UsersRbacAdminTab';
 import ReferralsAdminTab from '../components/admin/ReferralsAdminTab';
 import ClassesAdminTab from '../components/admin/ClassesAdminTab';
+import CoursesAdminTab from '../components/admin/CoursesAdminTab';
 
 const ALL_ADMIN_TABS = [
   { id: 'overview', label: 'Analytics', Icon: BarChart3, perm: 'analytics:view' },
@@ -56,24 +57,12 @@ export default function AdminPage() {
 
   const [tab, setTab] = useState(allowedTabs[0]?.id || 'overview');
   const [summary, setSummary] = useState(null);
-  const [courses, setCourses] = useState([]);
   const [coupons, setCoupons] = useState([]);
   const [doubts, setDoubts] = useState([]);
   const [orders, setOrders] = useState([]);
   const [branding, setBranding] = useState({ announcement: '', support_email: '' });
   const [replyMap, setReplyMap] = useState({});
 
-  const [courseForm, setCourseForm] = useState({
-    id: '',
-    title: '',
-    category: 'course',
-    badge: 'NEW',
-    price: 999,
-    mrp: 1999,
-    duration: '6 Weeks',
-    level: 'Beginner',
-    desc: '',
-  });
   const [couponForm, setCouponForm] = useState({
     code: '',
     type: 'percent',
@@ -91,9 +80,6 @@ export default function AdminPage() {
   const loadAll = () => {
     if (hasPermission('analytics:view')) {
       cmsAPI.analytics().then((d) => setSummary(d.summary)).catch(() => {});
-    }
-    if (hasPermission('courses:manage')) {
-      coursesAPI.list({ include_inactive: true }).then((d) => setCourses(d.courses || [])).catch(() => {});
     }
     if (hasPermission('coupons:manage')) {
       couponsAPI.list(true).then((d) => setCoupons(d.coupons || [])).catch(() => {});
@@ -116,43 +102,6 @@ export default function AdminPage() {
   const handleLogout = () => {
     logout();
     navigate('/admin-console/login');
-  };
-
-  const saveCourse = async (e) => {
-    e.preventDefault();
-    try {
-      await coursesAPI.create({
-        ...courseForm,
-        price: Number(courseForm.price),
-        mrp: Number(courseForm.mrp),
-        syllabus: [],
-      });
-      showToast(`Course "${courseForm.id}" created!`);
-      setCourseForm({
-        id: '',
-        title: '',
-        category: 'course',
-        badge: 'NEW',
-        price: 999,
-        mrp: 1999,
-        duration: '6 Weeks',
-        level: 'Beginner',
-        desc: '',
-      });
-      loadAll();
-    } catch (err) {
-      showToast(extractErrorMessage(err), 'error');
-    }
-  };
-
-  const deleteCourse = async (id) => {
-    try {
-      await coursesAPI.remove(id);
-      showToast(`Deleted course ${id}`);
-      loadAll();
-    } catch (err) {
-      showToast(extractErrorMessage(err), 'error');
-    }
   };
 
   const saveCoupon = async (e) => {
@@ -302,95 +251,7 @@ export default function AdminPage() {
           </div>
         )}
 
-        {tab === 'courses' && (
-          <div className="grid lg:grid-cols-3 gap-6">
-            <form onSubmit={saveCourse} className="card-glass p-5 space-y-3 h-fit text-xs">
-              <h3 className="font-extrabold text-sm">Add New Course</h3>
-              <input
-                required
-                pattern="^[a-z0-9-]+$"
-                placeholder="slug-id (e.g. react-mastery)"
-                value={courseForm.id}
-                onChange={(e) => setCourseForm({ ...courseForm, id: e.target.value })}
-                className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-950 font-mono"
-              />
-              <input
-                required
-                placeholder="Course title"
-                value={courseForm.title}
-                onChange={(e) => setCourseForm({ ...courseForm, title: e.target.value })}
-                className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-950"
-              />
-              <div className="grid grid-cols-2 gap-2">
-                <select
-                  value={courseForm.category}
-                  onChange={(e) => setCourseForm({ ...courseForm, category: e.target.value })}
-                  className="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-950"
-                >
-                  <option value="course">course</option>
-                  <option value="bundle">bundle</option>
-                  <option value="webinar">webinar</option>
-                  <option value="kit">kit</option>
-                </select>
-                <input
-                  placeholder="Badge"
-                  value={courseForm.badge}
-                  onChange={(e) => setCourseForm({ ...courseForm, badge: e.target.value })}
-                  className="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-950"
-                />
-              </div>
-              <div className="grid grid-cols-2 gap-2">
-                <input
-                  type="number"
-                  min={0}
-                  placeholder="Price"
-                  value={courseForm.price}
-                  onChange={(e) => setCourseForm({ ...courseForm, price: e.target.value })}
-                  className="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-950"
-                />
-                <input
-                  type="number"
-                  min={0}
-                  placeholder="MRP"
-                  value={courseForm.mrp}
-                  onChange={(e) => setCourseForm({ ...courseForm, mrp: e.target.value })}
-                  className="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-950"
-                />
-              </div>
-              <textarea
-                rows={3}
-                placeholder="Short description"
-                value={courseForm.desc}
-                onChange={(e) => setCourseForm({ ...courseForm, desc: e.target.value })}
-                className="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-950"
-              />
-              <button type="submit" className="w-full py-2.5 rounded-xl bg-amberpvz-500 text-navy-950 font-extrabold">
-                Create Course
-              </button>
-            </form>
-
-            <div className="lg:col-span-2 space-y-3">
-              {courses.map((c) => (
-                <div key={c.id} className="card-glass p-4 flex items-center justify-between gap-4 text-xs">
-                  <div>
-                    <div className="font-mono text-[10px] text-cyanpvz-600 dark:text-cyanpvz-400">{c.id}</div>
-                    <div className="font-extrabold text-sm">{c.title}</div>
-                    <div className="text-slate-500">
-                      {formatINR(c.price)} (MRP {formatINR(c.mrp)}) · {c.category}
-                    </div>
-                  </div>
-                  <button
-                    onClick={() => deleteCourse(c.id)}
-                    className="p-2 rounded-lg text-rose-500 hover:bg-rose-500/10"
-                    title="Delete"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
+        {tab === 'courses' && <CoursesAdminTab />}
 
         {tab === 'coupons' && (
           <div className="grid lg:grid-cols-3 gap-6">

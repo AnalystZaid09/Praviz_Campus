@@ -6,42 +6,133 @@ from app.core.security import hash_password, now_iso
 
 logger = logging.getLogger("praviz.seed")
 
+def _mod(cid: str, num: int, title: str, lessons: list[tuple[str, str, str, str]]) -> dict:
+    return {
+        "module_no": num,
+        "title": title,
+        "lessons": [
+            {
+                "key": f"{cid}-m{num}-l{i}",
+                "title": l_title,
+                "duration": dur,
+                "type": l_type,
+                "summary": summary,
+                "preview": (num == 1 and i == 1),
+            }
+            for i, (l_title, dur, l_type, summary) in enumerate(lessons, start=1)
+        ],
+    }
+
+
 SEED_COURSES = [
     {
-        "id": "pro-placement-pass",
-        "title": "Praviz Pro Placement Pass (All-Access Career Bundle)",
-        "category": "bundle",
-        "badge": "MOST POPULAR",
-        "price": 1499,
-        "mrp": 3996,
-        "level": "All Levels • Job-Ready",
-        "duration": "Lifetime Access + Verified Cert",
-        "desc": "Includes full Data Analytics Mastery, 4 capstone GitHub kits, Sunday Live Q&A replay vault, Resume Audit Templates, and verifiable LinkedIn certificate.",
-        "lesson01": "Inside the Pro Pass: Your 90-Day Placement Execution Playbook",
+        "id": "python-programming",
+        "title": "Python Programming Mastery (Zero to Production)",
+        "category": "course",
+        "badge": "CORE LANGUAGE",
+        "price": 1299,
+        "mrp": 2999,
+        "level": "Beginner to Advanced",
+        "duration": "8 Weeks · Live Zoom/Meet",
+        "desc": "Master Python from fundamentals to OOP, file handling, REST APIs, automation scripts, and real-world portfolio projects.",
+        "lesson01": "Python Setup, Variables, Data Types & Writing Your First Script",
         "syllabus": [
-            "Excel + SQL + Power BI + Python Complete Track",
-            "4 Portfolio Capstone Projects with Datasets",
-            "ATS Resume Template Pack & LinkedIn Kit",
-            "Verifiable PVZ-CERT-2026 Certificate",
+            "Python Basics, Loops & Control Flow",
+            "Data Structures & Functions",
+            "Object-Oriented Programming & Modules",
+            "Files, Exceptions, APIs & Mini-Projects",
+        ],
+        "modules": [
+            _mod("python-programming", 1, "Python Basics & Control Flow", [
+                ("Setup, Variables, Data Types & I/O", "45 min", "video", "Install Python/VS Code, dynamic typing, operators, and string formatting."),
+                ("Conditionals, Loops & Logic Drills", "60 min", "lab", "If/elif/else, for/while loops, break/continue, and 15 coding exercises."),
+            ]),
+            _mod("python-programming", 2, "Data Structures & Functions", [
+                ("Lists, Tuples, Sets & Dictionaries", "60 min", "video", "Comprehensions, slicing, hashing, and interview patterns."),
+                ("Functions, Args, Lambdas & Recursion", "55 min", "lab", "Scope, *args/**kwargs, map/filter/reduce, and modular scripts."),
+            ]),
+            _mod("python-programming", 3, "Object-Oriented Programming (OOP)", [
+                ("Classes, Inheritance, Polymorphism & Dunders", "65 min", "video", "Clean class design, encapsulation, decorators, and generators."),
+                ("Mini-Project: Student Record Manager", "60 min", "lab", "Build a CLI/JSON-backed CRUD application using OOP."),
+            ]),
+            _mod("python-programming", 4, "Files, Errors, APIs & Automation", [
+                ("File Handling, JSON/CSV & Exception Handling", "50 min", "video", "Context managers, logging, try/except/finally best practices."),
+                ("Consuming REST APIs & Automation Project", "70 min", "lab", "Fetch live API data with requests/httpx and automate CSV reporting."),
+            ]),
         ],
         "active": True,
     },
     {
-        "id": "career-accelerator",
-        "title": "1-on-1 Career Accelerator (Mentorship + 3 Mock Interviews)",
-        "category": "bundle",
-        "badge": "COHORT VIP",
-        "price": 4999,
-        "mrp": 9999,
-        "level": "Final Year & Switchers",
-        "duration": "8 Weeks Live Mentorship",
-        "desc": "Everything in the Pro Pass plus 3 live 1-on-1 mock interviews, personalized resume & LinkedIn rewrite, and guided referral outreach support.",
-        "lesson01": "Onboarding Call: Custom Skill-Gap Audit & 8-Week Placement Calendar",
+        "id": "c-programming",
+        "title": "C Language Programming & Systems Foundations",
+        "category": "course",
+        "badge": "FOUNDATION",
+        "price": 999,
+        "mrp": 2499,
+        "level": "Absolute Beginner",
+        "duration": "6 Weeks · Live Zoom/Meet",
+        "desc": "Build rock-solid programming logic, memory understanding, pointers, structures, and file I/O with C.",
+        "lesson01": "How C Compiles to Machine Code + Your First Program",
         "syllabus": [
-            "Full Pro Placement Pass Included",
-            "3 Live 1-on-1 Technical & HR Mock Interviews",
-            "Line-by-Line Resume & LinkedIn Makeover",
-            "Off-Campus Referral Outreach War Room",
+            "C Syntax, Operators & Control Flow",
+            "Functions, Arrays & Strings",
+            "Pointers, Dynamic Memory & Debugging",
+            "Structures, File Handling & Capstone",
+        ],
+        "modules": [
+            _mod("c-programming", 1, "C Basics & Control Statements", [
+                ("GCC Setup, Data Types, Format Specifiers & Operators", "45 min", "video", "Compilation pipeline, scanf/printf, type casting."),
+                ("Branching, Loops & Pattern Printing Lab", "60 min", "lab", "Switch-case, nested loops, and 20 placement logic patterns."),
+            ]),
+            _mod("c-programming", 2, "Functions, Arrays & Strings", [
+                ("Functions, Recursion & Storage Classes", "55 min", "video", "Call by value, stack frames, static/extern/auto."),
+                ("1D/2D Arrays, Sorting & String Manipulation", "65 min", "lab", "Matrix ops, binary search, custom string functions."),
+            ]),
+            _mod("c-programming", 3, "Pointers & Dynamic Memory", [
+                ("Pointer Arithmetic, Double Pointers & Arrays", "65 min", "video", "Understanding addresses, dereferencing, and pass-by-reference."),
+                ("malloc, calloc, realloc, free & Memory Leaks", "55 min", "lab", "Build dynamic arrays safely on the heap."),
+            ]),
+            _mod("c-programming", 4, "Structures, Unions & File I/O", [
+                ("Structs, Typedef, Enums & Preprocessor Macros", "50 min", "video", "Composite records, bitfields, header files."),
+                ("File Handling & Mini-Project: Bank Ledger", "70 min", "lab", "Persistent binary/text file storage with CRUD menu."),
+            ]),
+        ],
+        "active": True,
+    },
+    {
+        "id": "cpp-dsa",
+        "title": "C++ Programming, STL & DSA Placement Track",
+        "category": "course",
+        "badge": "OA CRACKER",
+        "price": 1499,
+        "mrp": 3499,
+        "level": "Beginner to Interview-Ready",
+        "duration": "10 Weeks · Live Zoom/Meet",
+        "desc": "Master Modern C++, OOP, STL containers, and high-frequency Data Structures & Algorithms asked in campus OAs.",
+        "lesson01": "Fast C++ Setup, References & Why Interviewers Prefer STL",
+        "syllabus": [
+            "C++ Fundamentals & Deep OOP",
+            "Standard Template Library (STL) Mastery",
+            "Linear & Tree Data Structures",
+            "Graphs, Greedy & Dynamic Programming",
+        ],
+        "modules": [
+            _mod("cpp-dsa", 1, "C++ Foundations & Deep OOP", [
+                ("References, Namespaces, Inline & Overloading", "50 min", "video", "Moving cleanly from C to Modern C++."),
+                ("Classes, Constructors, Virtual Functions & Polymorphism", "65 min", "video", "Operator overloading, abstract classes, vtable basics."),
+            ]),
+            _mod("cpp-dsa", 2, "C++ STL Mastery", [
+                ("vector, pair, map, unordered_map, set & stack/queue", "60 min", "video", "Time complexities and choosing the right container."),
+                ("Priority Queue, Sorting Comparators & OA Drills", "65 min", "lab", "Solve 15 timed STL problems."),
+            ]),
+            _mod("cpp-dsa", 3, "Core Data Structures & Patterns", [
+                ("Sliding Window, Two Pointers & Binary Search on Answer", "70 min", "video", "Most repeated campus OA patterns."),
+                ("Linked Lists, Trees, BST & Recursion/Backtracking", "80 min", "lab", "Traversals, LCA, height, subsets, and permutations."),
+            ]),
+            _mod("cpp-dsa", 4, "Graphs, Greedy & Dynamic Programming", [
+                ("BFS, DFS, Dijkstra & Topological Sort", "75 min", "video", "Shortest path and cycle detection templates."),
+                ("1D/2D DP: Memoization to Tabulation", "80 min", "lab", "Knapsack, LIS, LCS, and campus interview DP bank."),
+            ]),
         ],
         "active": True,
     },
@@ -53,128 +144,240 @@ SEED_COURSES = [
         "price": 1499,
         "mrp": 2999,
         "level": "Beginner to Job-Ready",
-        "duration": "12 Weeks · 65+ Lessons",
+        "duration": "12 Weeks · Live Zoom/Meet",
         "desc": "Complete job-ready track covering Advanced Excel, SQL queries, Power BI DAX dashboards, and Python Pandas with 4 capstone projects.",
-        "lesson01": "How Real Companies Use Data: Building Your First Sales KPI Dashboard in 25 Minutes",
+        "lesson01": "How Real Companies Use Data: Building Your First Sales KPI Dashboard",
         "syllabus": [
-            "Advanced Excel: XLOOKUP, Pivot Tables & Automation",
-            "SQL Mastery: Joins, Window Functions & Case Studies",
-            "Power BI: Data Modeling, DAX & Executive Dashboards",
-            "Python Pandas + 4 Recruiter-Ready Capstone Projects",
+            "Advanced Excel: XLOOKUP, Pivot Tables & Power Query",
+            "SQL Mastery: Joins, CTEs & Window Functions",
+            "Power BI: Star Schema, DAX & Executive Dashboards",
+            "Python Pandas EDA & Recruiter Capstone Projects",
+        ],
+        "modules": [
+            _mod("data-analytics-mastery", 1, "Advanced Excel & Reporting", [
+                ("XLOOKUP, SUMIFS, INDEX-MATCH & Dynamic Arrays", "55 min", "video", "Business formulas replacing slow manual sheets."),
+                ("Power Query ETL & Interactive Pivot Dashboards", "65 min", "lab", "Clean messy CSV data and build an executive KPI sheet."),
+            ]),
+            _mod("data-analytics-mastery", 2, "SQL for Data Analysts", [
+                ("Joins, Aggregations, HAVING & Subqueries", "60 min", "video", "Query multi-table e-commerce schemas cleanly."),
+                ("CTEs & Window Functions (RANK, LAG, LEAD)", "70 min", "lab", "Solve 25 real company SQL interview queries."),
+            ]),
+            _mod("data-analytics-mastery", 3, "Power BI & DAX Storytelling", [
+                ("Data Modeling & Star Schema Relationships", "60 min", "video", "Fact vs dimension tables, relationships, filters."),
+                ("DAX Measures, YTD/YoY Growth & Live Dashboard", "75 min", "lab", "Publish a recruiter-ready sales & retention dashboard."),
+            ]),
+            _mod("data-analytics-mastery", 4, "Python Pandas & Capstone", [
+                ("Data Cleaning, GroupBy & Matplotlib/Seaborn EDA", "65 min", "video", "Automate analyst workflows with Python notebooks."),
+                ("Capstone Portfolio + GitHub README Review", "60 min", "lab", "Package 2 end-to-end analytics projects for resumes."),
+            ]),
         ],
         "active": True,
     },
     {
-        "id": "python-genai-bootcamp",
-        "title": "Python & Generative AI Bootcamp for Students",
+        "id": "data-science-complete",
+        "title": "Data Science Complete Track (Stats, EDA, ML & Deployment)",
         "category": "course",
-        "badge": "TRENDING",
-        "price": 1999,
-        "mrp": 3999,
-        "level": "Beginner Friendly",
-        "duration": "10 Weeks · 50+ Lessons",
-        "desc": "Learn Python programming from scratch, build real AI workflows, prompt engineering apps, and automate daily tasks with modern LLMs.",
-        "lesson01": "Python in 30 Minutes + Building Your First AI Study Assistant Script",
+        "badge": "CAREER TRACK",
+        "price": 2499,
+        "mrp": 5499,
+        "level": "Beginner to Job-Ready",
+        "duration": "14 Weeks · Live Zoom/Meet",
+        "desc": "End-to-end Data Science: statistics, probability, SQL/Pandas data wrangling, feature engineering, ML modeling, and API deployment.",
+        "lesson01": "The Real Data Science Lifecycle: Problem Framing to Production",
         "syllabus": [
-            "Core Python, OOP & API Integration",
-            "Data Handling with Pandas & JSON",
-            "Generative AI Prompting & Automation Workflows",
-            "Deploy 3 Live AI Mini-Apps to Your Portfolio",
+            "Statistics, Probability & Hypothesis Testing",
+            "Data Wrangling, EDA & Visualization",
+            "Feature Engineering & Classical ML Modeling",
+            "Model Evaluation, FastAPI Deployment & Capstones",
+        ],
+        "modules": [
+            _mod("data-science-complete", 1, "Math, Statistics & Probability", [
+                ("Descriptive Stats, Distributions & Bayes Theorem", "60 min", "video", "Build intuition without drowning in proofs."),
+                ("Hypothesis Testing, p-Values, t-Test & A/B Testing", "65 min", "lab", "Analyze real product experiment datasets."),
+            ]),
+            _mod("data-science-complete", 2, "Data Wrangling & Exploratory Analysis", [
+                ("NumPy Vectorization & Advanced Pandas Pipelines", "60 min", "video", "Merging, reshaping, time-series resampling."),
+                ("EDA Storytelling with Seaborn & Plotly", "60 min", "lab", "Uncover churn drivers and seasonality patterns."),
+            ]),
+            _mod("data-science-complete", 3, "Feature Engineering & ML Modeling", [
+                ("Encoding, Scaling, Missing Data & Imbalanced Classes", "65 min", "video", "Avoid data leakage using scikit-learn Pipelines."),
+                ("Regression, Classification, Trees & XGBoost", "80 min", "lab", "Cross-validation, GridSearchCV & SHAP explainability."),
+            ]),
+            _mod("data-science-complete", 4, "Deployment & Industry Capstones", [
+                ("Serving Trained Models via FastAPI & Streamlit", "65 min", "video", "Turn notebooks into live portfolio apps."),
+                ("Capstone: Customer Churn & Price Predictor", "75 min", "lab", "Present metrics, trade-offs, and business ROI."),
+            ]),
+        ],
+        "active": True,
+    },
+    {
+        "id": "ml-dl-nlp-cv-deep-dive",
+        "title": "Deep Dive: ML, Deep Learning, NLP & Computer Vision",
+        "category": "course",
+        "badge": "DEEP DIVE",
+        "price": 3499,
+        "mrp": 7999,
+        "level": "Intermediate to Advanced",
+        "duration": "16 Weeks · Live Zoom/Meet",
+        "desc": "Master the full AI engineering stack: classical ML internals, PyTorch Deep Learning, Transformers/NLP, and Computer Vision (CNNs/YOLO).",
+        "lesson01": "From Math Equations to PyTorch Tensors: Modern AI Architecture Map",
+        "syllabus": [
+            "Machine Learning Internals & Optimization",
+            "Deep Learning & Neural Networks with PyTorch",
+            "Natural Language Processing & Transformers",
+            "Computer Vision: CNNs, Transfer Learning & YOLO",
+        ],
+        "modules": [
+            _mod("ml-dl-nlp-cv-deep-dive", 1, "Deep Dive into Machine Learning (ML)", [
+                ("Gradient Descent, Regularization, SVM & Kernel Tricks", "70 min", "video", "Understand loss surfaces, bias-variance, and tuning."),
+                ("Ensemble Methods: Random Forest, Boosting & Stacking", "75 min", "lab", "Build Kaggle-grade tabular pipelines."),
+            ]),
+            _mod("ml-dl-nlp-cv-deep-dive", 2, "Deep Learning (DL) with PyTorch", [
+                ("Backpropagation, Activations, BatchNorm & Optimizers", "75 min", "video", "Implement custom nn.Module networks and training loops."),
+                ("GPU Training, Early Stopping & Experiment Tracking", "70 min", "lab", "Train and debug a deep classifier cleanly."),
+            ]),
+            _mod("ml-dl-nlp-cv-deep-dive", 3, "Natural Language Processing (NLP)", [
+                ("Tokenization, TF-IDF, Word Embeddings & Attention", "75 min", "video", "How sequence models evolved into Transformers."),
+                ("Fine-Tuning BERT/HuggingFace for Sentiment & NER", "85 min", "lab", "Deploy a domain text classifier & semantic search."),
+            ]),
+            _mod("ml-dl-nlp-cv-deep-dive", 4, "Computer Vision (CV)", [
+                ("OpenCV Pipelines, CNNs, ResNet & Transfer Learning", "75 min", "video", "Image augmentation, feature maps, and evaluation metrics."),
+                ("Object Detection with YOLO & Live CV Demo", "85 min", "lab", "Build a real-time detection/classification pipeline."),
+            ]),
+        ],
+        "active": True,
+    },
+    {
+        "id": "genai-agentic-ai",
+        "title": "Generative AI & Agentic AI Engineering Bootcamp",
+        "category": "course",
+        "badge": "TRENDING 2026",
+        "price": 3499,
+        "mrp": 7499,
+        "level": "Beginner-Friendly to Advanced",
+        "duration": "12 Weeks · Live Zoom/Meet",
+        "desc": "Build production LLM apps: prompt engineering, embeddings, Hybrid RAG, tool-calling AI agents, multi-agent workflows, and evaluations.",
+        "lesson01": "How LLMs, Embeddings & Autonomous AI Agents Actually Work",
+        "syllabus": [
+            "LLM Foundations, Prompting & Structured Outputs",
+            "Embeddings, Vector Databases & Production RAG",
+            "Agentic AI: Tool Calling, Memory & Planning",
+            "Multi-Agent Orchestration, Evals & Deployment",
+        ],
+        "modules": [
+            _mod("genai-agentic-ai", 1, "Generative AI & LLM APIs", [
+                ("Tokens, Context Windows, System Prompts & JSON Mode", "60 min", "video", "Reliable prompting patterns with Gemini/OpenAI APIs."),
+                ("Function Calling & Streaming Responses Lab", "65 min", "lab", "Build a FastAPI streaming AI assistant endpoint."),
+            ]),
+            _mod("genai-agentic-ai", 2, "RAG & Vector Databases", [
+                ("Chunking Strategies, Embeddings & Semantic Retrieval", "70 min", "video", "Build accurate document Q&A with citations."),
+                ("Hybrid RAG Project (PDF Knowledge Base)", "80 min", "lab", "Prevent hallucinations with reranking & grounding."),
+            ]),
+            _mod("genai-agentic-ai", 3, "Agentic AI Systems", [
+                ("ReAct Loops, Tool Use, Short/Long-Term Memory", "75 min", "video", "Design reliable single agents with guardrails."),
+                ("Multi-Agent Workflows (LangGraph / Orchestrators)", "85 min", "lab", "Build researcher + coder + reviewer autonomous agents."),
+            ]),
+            _mod("genai-agentic-ai", 4, "Evaluations, Safety & Deployment", [
+                ("LLM Evals, Latency/Cost Optimization & Prompt Injection Defense", "65 min", "video", "Ship safe enterprise AI systems."),
+                ("Capstone: Deploy Your Live Agentic AI SaaS", "80 min", "lab", "Full React + FastAPI + MongoDB + Agent deployment."),
+            ]),
+        ],
+        "active": True,
+    },
+    {
+        "id": "pro-placement-pass",
+        "title": "Praviz Pro Placement Pass (Core Coding + Analytics Bundle)",
+        "category": "bundle",
+        "badge": "MOST POPULAR",
+        "price": 2499,
+        "mrp": 7999,
+        "level": "All Levels • Job-Ready",
+        "duration": "All-Access + Live Classes",
+        "desc": "Subscription pass unlocking Python, C, C++ & DSA, Data Analytics Mastery, Live Zoom/Meet classes, verified certs, and 3×15% referral cashback.",
+        "lesson01": "Your 90-Day Placement Roadmap Across Coding & Analytics",
+        "syllabus": [
+            "Full Access: Python, C Language, C++ & DSA",
+            "Full Access: Data Analytics Mastery (Excel/SQL/Power BI/Python)",
+            "Live Zoom & Google Meet Sessions + Recordings",
+            "Unlock 3×15% Referral Cashback Code",
+        ],
+        "modules": [
+            _mod("pro-placement-pass", 1, "Subscription Onboarding", [
+                ("How to Use All Included Courses & Live Class Links", "20 min", "video", "Plan your weekly study calendar and referral cashback link."),
+                ("Resume & Placement Readiness Baseline", "30 min", "lab", "Run your ATS scan and join the Sunday live Q&A."),
+            ]),
         ],
         "active": True,
     },
     {
         "id": "placement-mega-bundle",
-        "title": "Complete Placement Mega-Bundle (All 4 Courses + 100+ Templates)",
+        "title": "AI & Data Science Mega-Bundle (All 7 Courses Included)",
         "category": "bundle",
         "badge": "MAX VALUE",
-        "price": 3499,
-        "mrp": 7999,
-        "level": "All Levels",
-        "duration": "Lifetime Access + 1:1 Review",
-        "desc": "Unlock every Praviz course, 15 ATS resume templates, SQL/Python interview banks, and a 1-on-1 portfolio & resume review session.",
-        "lesson01": "90-Day Placement Blueprint: How to Stand Out as a Fresher Without Prior Experience",
+        "price": 4999,
+        "mrp": 15999,
+        "level": "Complete Engineering Track",
+        "duration": "Lifetime Access + Live Classes",
+        "desc": "Unlocks every Praviz course: Python, C, C++ & DSA, Data Analytics, Data Science, Deep Dive (ML/DL/NLP/CV), and GenAI & Agentic AI!",
+        "lesson01": "Mastering the Full Stack: Coding → Data → ML/DL/NLP/CV → Agentic AI",
         "syllabus": [
-            "Full Access: Data Analytics, Python & GenAI, SQL & Excel",
-            "15 ATS-Approved Fresher & Experienced Resume Templates",
-            "Cold Email & LinkedIn Outreach Scripts",
-            "1:1 Mentor Portfolio & Mock Interview Review",
+            "Python, C & C++ DSA Tracks",
+            "Data Analytics & Data Science Complete Tracks",
+            "Deep Dive: ML, DL, NLP & Computer Vision",
+            "Generative AI & Agentic AI Engineering",
+        ],
+        "modules": [
+            _mod("placement-mega-bundle", 1, "Mega-Bundle Mastery Roadmap", [
+                ("Choosing Your Track: SDE vs Data vs AI Engineer", "25 min", "video", "Recommended sequence to finish all 7 tracks smoothly."),
+            ]),
         ],
         "active": True,
     },
     {
-        "id": "excel-dashboards",
-        "title": "Excel Basic to Advanced + 25 Business Dashboards",
-        "category": "course",
-        "badge": "STARTER PICK",
-        "price": 499,
-        "mrp": 999,
-        "level": "Beginner",
-        "duration": "4 Weeks · 30 Lessons",
-        "desc": "Master formulas, dynamic arrays, Power Query, Pivot Charts, and download 25 ready-to-customize corporate dashboards.",
-        "lesson01": "Cleaning Messy Real-World Sales Data in 10 Minutes with Power Query",
+        "id": "career-accelerator",
+        "title": "1-on-1 Career Accelerator (All Courses + Mentorship + Mocks)",
+        "category": "bundle",
+        "badge": "COHORT VIP",
+        "price": 6999,
+        "mrp": 19999,
+        "level": "Final Year & Switchers",
+        "duration": "8 Weeks Live 1:1 Mentorship",
+        "desc": "Everything in the AI & Data Science Mega-Bundle plus 3 live 1-on-1 mock interviews, resume/LinkedIn rewrite, and guided referral outreach.",
+        "lesson01": "1-on-1 Skill-Gap Audit & Personalized 8-Week Calendar",
         "syllabus": [
-            "XLOOKUP, INDEX-MATCH, SUMIFS & Nested Logic",
-            "Power Query & Automated Data Cleaning",
-            "Interactive Pivot Dashboards & Slicers",
-            "25 Downloadable Finance, HR & Sales Templates",
+            "All 7 Courses + Live Zoom/Meet Classes Unlocked",
+            "3 Live 1-on-1 Technical & HR Mock Interviews",
+            "Line-by-Line Resume & LinkedIn Rewrite",
+            "Direct Referral Outreach War Room",
         ],
-        "active": True,
-    },
-    {
-        "id": "sql-interview-pack",
-        "title": "SQL & Database Engineering Interview Pack",
-        "category": "course",
-        "badge": "INTERVIEW FOCUS",
-        "price": 599,
-        "mrp": 1299,
-        "level": "Beginner to Intermediate",
-        "duration": "5 Weeks · 120 Solved Queries",
-        "desc": "Crack technical SQL rounds with 120 real company interview questions, CTEs, window functions, and schema design drills.",
-        "lesson01": "The 5 SQL Patterns Asked in 80% of Data & Software Interviews",
-        "syllabus": [
-            "Joins, Subqueries & Aggregations",
-            "Window Functions: RANK, DENSE_RANK, LEAD & LAG",
-            "Query Optimization & Indexing Basics",
-            "120 Solved Real-World Interview Problems",
+        "modules": [
+            _mod("career-accelerator", 1, "VIP Mentorship Kickoff", [
+                ("Booking Your 1-on-1 Audit & Mock Schedule", "20 min", "video", "How to prep projects before your mentor review calls."),
+            ]),
         ],
         "active": True,
     },
     {
         "id": "webinar-sunday",
-        "title": "Sunday Live Career, Resume & AI Masterclass (11 AM IST)",
+        "title": "Sunday Live Career, AI & Resume Masterclass (11 AM IST)",
         "category": "webinar",
         "badge": "EVERY SUNDAY",
         "price": 99,
         "mrp": 299,
         "level": "Open to All Students",
-        "duration": "2 Hours Live + Recording",
-        "desc": "High-impact live session every Sunday at 11 AM IST covering ATS resumes, portfolio strategy, and live Q&A. Fee adjustable on courses!",
-        "lesson01": "Live Workshop Agenda: ATS Secrets, Portfolio Teardown & 30-Day Job Plan",
+        "duration": "2 Hours Live on Google Meet/Zoom",
+        "desc": "High-impact live session every Sunday at 11 AM IST covering ATS resumes, AI careers, project strategy, and live Q&A.",
+        "lesson01": "Live Workshop Agenda: ATS Teardown, AI Roadmap & Q&A",
         "syllabus": [
-            "Live ATS Resume Teardown & Fixes",
-            "How to Get Interview Calls via LinkedIn & Cold Emails",
-            "AI Tools Every Student Should Use Daily",
-            "Lifetime Access to Session Recording + Notes",
+            "Live ATS Resume Audit & Fixes",
+            "Choosing Between Data Science, ML/DL & GenAI",
+            "How to Build Standout Agentic AI Projects",
+            "Live Q&A with Founders Pranjal Joshi & Syed Zaid Ali",
         ],
-        "active": True,
-    },
-    {
-        "id": "ats-portfolio-kit",
-        "title": "ATS-Ready Resume + Portfolio Kit (15 Templates + Outreach Pack)",
-        "category": "kit",
-        "badge": "DIGITAL KIT",
-        "price": 299,
-        "mrp": 599,
-        "level": "Instant Download",
-        "duration": "Digital Download Pack",
-        "desc": "15 recruiter-tested DOCX/PDF resume templates, GitHub README templates, LinkedIn bio formulas, and 25 HR cold-email scripts.",
-        "lesson01": "Inside the Kit: Previewing the Top 3 Fresher & Analyst Resume Layouts",
-        "syllabus": [
-            "15 ATS-Safe DOCX & Google Docs Templates",
-            "GitHub Portfolio README Structure",
-            "25 Proven Recruiter Outreach Messages",
-            "HR Salary Negotiation Cheat Sheet",
+        "modules": [
+            _mod("webinar-sunday", 1, "Sunday Masterclass Session", [
+                ("Join Link Delivered Inside /campus/classes", "120 min", "video", "Check the Live Classes tab every Sunday at 11 AM IST."),
+            ]),
         ],
         "active": True,
     },
@@ -513,10 +716,26 @@ async def seed_database(db: AsyncIOMotorDatabase) -> None:
                 }
             )
 
-    # 2. Courses
-    if await db.courses.count_documents({}) == 0:
-        await db.courses.insert_many([{**c, "updated_at": ts} for c in SEED_COURSES])
-        logger.info("Seeded %d courses.", len(SEED_COURSES))
+    # 2. Courses — idempotently insert new tracks & backfill missing modules without overwriting admin edits
+    inserted_courses = 0
+    backfilled_modules = 0
+    for course in SEED_COURSES:
+        existing_c = await db.courses.find_one({"id": course["id"]})
+        if not existing_c:
+            await db.courses.insert_one({**course, "updated_at": ts})
+            inserted_courses += 1
+        elif not existing_c.get("modules") and course.get("modules"):
+            await db.courses.update_one(
+                {"id": course["id"]},
+                {"$set": {"modules": course["modules"], "syllabus": course["syllabus"]}},
+            )
+            backfilled_modules += 1
+    if inserted_courses or backfilled_modules:
+        logger.info(
+            "Courses sync: inserted %d new tracks, backfilled modules on %d existing tracks.",
+            inserted_courses,
+            backfilled_modules,
+        )
 
     # 3. Coupons
     if await db.coupons.count_documents({}) == 0:

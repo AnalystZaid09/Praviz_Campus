@@ -245,9 +245,13 @@ export default function DashboardPage() {
               onChange={(e) => setCertTrack(e.target.value)}
               className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-950 text-xs font-bold"
             >
+              <option>Python Programming Mastery</option>
+              <option>C Language Programming</option>
+              <option>C++ Programming, STL &amp; DSA</option>
               <option>Data Analytics Mastery</option>
-              <option>Python &amp; Generative AI Bootcamp</option>
-              <option>SQL &amp; Database Interview Pack</option>
+              <option>Data Science Complete Track</option>
+              <option>Deep Dive: ML, DL, NLP &amp; Computer Vision</option>
+              <option>Generative AI &amp; Agentic AI Engineering</option>
               <option>Praviz Pro Placement Pass</option>
             </select>
             <button
