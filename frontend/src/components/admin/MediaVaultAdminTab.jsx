@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { UploadCloud, FileText, Film, Trash2, Copy, Download } from 'lucide-react';
-import { mediaAPI } from '../../api/client';
+import { mediaAPI, mediaUrl } from '../../api/client';
 import { useToast } from '../../context/ToastContext';
 import { extractErrorMessage, formatDate } from '../../utils/format';
 
@@ -60,7 +60,8 @@ export default function MediaVaultAdminTab() {
   };
 
   const copyUrl = (url) => {
-    const full = `${window.location.origin}${url}`;
+    const resolved = mediaUrl(url);
+    const full = /^https?:\/\//i.test(resolved) ? resolved : `${window.location.origin}${resolved}`;
     navigator.clipboard?.writeText(full).catch(() => {});
     showToast('File URL copied!');
   };
@@ -131,11 +132,12 @@ export default function MediaVaultAdminTab() {
             {files.map((f) => {
               const isImg = (f.content_type || '').startsWith('image/');
               const isPdf = f.content_type === 'application/pdf';
+              const assetUrl = mediaUrl(f.url);
               return (
                 <div key={f.id} className="card-glass p-4 space-y-3 text-xs">
                   {isImg ? (
                     <img
-                      src={f.url}
+                      src={assetUrl}
                       alt={f.title}
                       className="w-full h-32 object-cover rounded-xl border border-slate-200 dark:border-slate-700"
                     />
@@ -159,7 +161,7 @@ export default function MediaVaultAdminTab() {
                         <Copy className="w-3 h-3" /> URL
                       </button>
                       <a
-                        href={`${f.url}?download=true`}
+                        href={`${assetUrl}?download=true`}
                         className="px-2 py-1 rounded-lg bg-cyanpvz-500/15 text-cyanpvz-600 dark:text-cyanpvz-400 font-bold flex items-center gap-1"
                       >
                         <Download className="w-3 h-3" /> Get

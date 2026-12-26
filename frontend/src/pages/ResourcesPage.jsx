@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Copy, CheckCircle2, BookOpen, Map, FolderGit2, HelpCircle, FileText, Download } from 'lucide-react';
-import { mediaAPI, progressAPI, resourcesAPI } from '../api/client';
+import { mediaAPI, mediaUrl, progressAPI, resourcesAPI } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 
@@ -233,7 +233,7 @@ export default function ResourcesPage() {
                   <p className="text-slate-500">{Math.max(1, Math.round(b.size_bytes / 1024))} KB · PDF</p>
                 </div>
                 <a
-                  href={`${b.url}?download=true`}
+                  href={`${mediaUrl(b.url)}?download=true`}
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amberpvz-500 hover:bg-amberpvz-400 text-navy-950 font-extrabold"
                 >
                   <Download className="w-3.5 h-3.5" /> Download PDF
